@@ -1,4 +1,4 @@
-# 🐣 Incubadora inteligente · Control de temperatura por TRIAC + IoT
+# Incubadora inteligente · Control de temperatura por TRIAC + IoT
 
 **Ganador · Categoría Nivel PRO · Feria de proyectos UNITEC (diciembre 2026)**
 Proyecto de **Electrónica de Potencia**, Ingeniería Mecatrónica (equipo de 3).
@@ -15,16 +15,16 @@ Una incubadora que mantiene **37.5 °C** regulando un foco de **250 W** conectad
 
 | | |
 |---|---|
-| 🌡️ **Control automático** | Control PI con anti-windup. Setpoint ajustable de 30 a 40 °C, guardado en EEPROM |
-| 💡 **Potencia continua, no on/off** | El TRIAC recorta cada semiciclo de la red (ángulo de fase) para regular el foco de 0 a 80 % |
-| 📐 **Potencia linealizada** | El firmware invierte la curva real P(α) = 1 − α/π + sin(2α)/2π, así "50 %" es realmente la mitad de la energía |
-| 📱 **Control desde el celular** | El ESP32-S2 crea la red `Incubadora` y sirve la página en `192.168.4.1`, sin internet |
-| 🧊 **Gemelo digital 3D** | Three.js: maqueta, rayos X, vista explosionada y PCBs en 3D con datos en vivo por componente |
-| 📈 **Telemetría y osciloscopio** | Gráfica de respuesta del control, forma de onda del disparo y osciloscopio de 4 canales |
-| 🌀 **Ventilador inteligente** | Segundo TRIAC con histéresis: entra a SP + 0.3 °C y corrige el sobrepaso |
-| 🚨 **Alarmas y panel local** | Temperatura alta, baja o sensor desconectado. LCD 16×2, botones y buzzer |
-| 🛡️ **Seguridad en 120 V** | Aislamiento con optoacopladores, fusible, termostato bimetálico independiente del software y disipador |
-| 🛠️ **Hardware propio** | Multisim → protoboard → Proteus ISIS/ARES → dos PCBs de una cara fabricadas con ácido |
+| **Control automático** | Control PI con anti-windup. Setpoint ajustable de 30 a 40 °C, guardado en EEPROM |
+| **Potencia continua, no on/off** | El TRIAC recorta cada semiciclo de la red (ángulo de fase) para regular el foco de 0 a 80 % |
+| **Potencia linealizada** | El firmware invierte la curva real P(α) = 1 − α/π + sin(2α)/2π, así "50 %" es realmente la mitad de la energía |
+| **Control desde el celular** | El ESP32-S2 crea la red `Incubadora` y sirve la página en `192.168.4.1`, sin internet |
+| **Gemelo digital 3D** | Three.js: maqueta, rayos X, vista explosionada y PCBs en 3D con datos en vivo por componente |
+| **Telemetría y osciloscopio** | Gráfica de respuesta del control, forma de onda del disparo y osciloscopio de 4 canales |
+| **Ventilador inteligente** | Segundo TRIAC con histéresis: entra a SP + 0.3 °C y corrige el sobrepaso |
+| **Alarmas y panel local** | Temperatura alta, baja o sensor desconectado. LCD 16×2, botones y buzzer |
+| **Seguridad en 120 V** | Aislamiento con optoacopladores, fusible, termostato bimetálico independiente del software y disipador |
+| **Hardware propio** | Multisim → protoboard → Proteus ISIS/ARES → dos PCBs de una cara fabricadas con ácido |
 
 ---
 
