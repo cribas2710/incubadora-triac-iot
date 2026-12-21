@@ -86,13 +86,13 @@ Los PDF originales de Proteus para imprimir y transferir están en [`hardware/pc
 
 ### Construcción
 
-| Pruebas en protoboard | PCB grabada | PCB de potencia con disipador |
-|---|---|---|
-| ![](docs/fotos/prueba_protoboard.jpg) | ![](docs/fotos/pcb_potencia_cobre.jpg) | ![](docs/fotos/pcb_potencia_disipador.jpg) |
+| Pruebas en protoboard | PCB grabada |
+|---|---|
+| ![](docs/fotos/prueba_protoboard.jpg) | ![](docs/fotos/pcb_potencia_cobre.jpg) |
 
-| Disipador de Q1 | PCB montada | Electrónica integrada |
-|---|---|---|
-| ![](docs/fotos/disipador_q1.jpg) | ![](docs/fotos/pcb_potencia_montada.jpg) | ![](docs/fotos/montaje_electronica.jpg) |
+| Disipador de Q1 | PCB montada |
+|---|---|
+| ![](docs/fotos/disipador_q1.jpg) | ![](docs/fotos/pcb_potencia_montada.jpg) |
 
 ---
 
@@ -182,12 +182,6 @@ Este proyecto trabaja con **120 V AC**, que pueden causar lesiones graves. Es un
 - haz todo cambio desenchufado;
 - prueba primero con una carga pequeña y protegida;
 - nunca midas entre pines muy juntos con el circuito energizado.
-
-## 👥 Equipo
-
-- [Integrante 1](https://www.linkedin.com/)
-- [Integrante 2](https://www.linkedin.com/)
-- [Integrante 3](https://www.linkedin.com/)
 
 Ingeniería Mecatrónica · UNITEC San Pedro Sula · Electrónica de Potencia, 2026.
 
