@@ -1,7 +1,7 @@
 # Incubadora inteligente · Control de temperatura por TRIAC + IoT
 
 **Ganador · Categoría Nivel PRO · Feria de proyectos UNITEC (diciembre 2026)**
-Proyecto de **Electrónica de Potencia**, Ingeniería Mecatrónica (equipo de 3).
+Proyecto de **Electrónica de Potencia**, Ingeniería Mecatrónica.
 
 Una incubadora que mantiene **37.5 °C** regulando un foco de **250 W** conectado a **120 V AC** con **control por ángulo de fase**. Un **Arduino UNO** ejecuta un **control PI** y dispara un **TRIAC** sincronizado con la red. Un **ESP32-S2** crea su propia red WiFi y sirve una **página web con telemetría en vivo y un gemelo digital 3D**, que funciona **sin internet**.
 
