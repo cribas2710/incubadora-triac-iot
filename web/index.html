@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Incubadora Inteligente</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="menu-wrap" id="simTools">
+      <button type="button" class="icon-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel" aria-label="Opciones de simulación">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+      </button>
+      <div class="menu" id="menuPanel" hidden>
+        <button type="button" class="menu-item" id="coldBtn">Arranque en frío</button>
+        <button type="button" class="menu-item" id="sensorBtn" aria-pressed="false">Desconectar sonda</button>
+        <div class="menu-row">
+          <span>Velocidad</span>
+          <div class="seg seg-sm" id="speedSeg" role="radiogroup" aria-label="Velocidad de la simulación">
+            <button type="button" role="radio" aria-checked="true" data-speed="1">×1</button>
+            <button type="button" role="radio" aria-checked="false" data-speed="5">×5</button>
+            <button type="button" role="radio" aria-checked="false" data-speed="20">×20</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h1>Incubadora Inteligente</h1>
+    <button type="button" class="icon-btn osc-btn" id="oscBtn" aria-label="Modo osciloscopio" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2.2-6 4.3 12 3.2-9 2 3H22"/></svg>
+    </button>
+    <div class="seg" id="modeSeg" role="radiogroup" aria-label="Fuente de datos">
+      <button type="button" role="radio" aria-checked="true" data-mode="sim">Simulación</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="iot">IoT Real</button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="status" hidden>
+    <p id="bannerText"></p>
+    <button type="button" class="chip-btn" id="bannerBtn">Volver a simulación</button>
+  </div>
+
+  <section class="twin-stage" id="twinStage" aria-label="Gemelo digital 3D">
+    <canvas id="twinCanvas" role="img" aria-label="Modelo 3D de la incubadora. Arrastra para girarlo."></canvas>
+    <dl class="hud" aria-live="off">
+      <div><dt>Temp.</dt><dd class="hud-t"><span id="hudT">--.-</span> °C</dd></div>
+      <div><dt>Ventilador</dt><dd id="hudFan" data-on="false">OFF</dd></div>
+      <div><dt>Foco</dt><dd id="hudLamp" data-on="false">OFF</dd></div>
+    </dl>
+    <p class="twin-fallback" id="twinFallback" hidden>Este navegador no puede mostrar el modelo 3D porque WebGL está desactivado. Los datos siguen funcionando.</p>
+
+    <button type="button" class="twin-fab" id="twinExpand" hidden aria-label="Ampliar 3D">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Ampliar 3D</span>
+    </button>
+
+    <div class="twin-full" id="twinFull" hidden>
+      <div class="twin-island" role="group" aria-label="Vista del gemelo">
+        <button type="button" class="twin-pill" data-view="maqueta" aria-pressed="true">Maqueta completa</button>
+        <button type="button" class="twin-pill" data-view="xray" aria-pressed="false">Rayos X / interior</button>
+        <button type="button" class="twin-pill" data-view="pcbP" aria-pressed="false">PCB de potencia</button>
+        <button type="button" class="twin-pill" data-view="pcbC" aria-pressed="false">PCB de control</button>
+        <button type="button" class="twin-pill is-toggle" id="wallsBtn" aria-pressed="false">Paredes sólidas</button>
+      </div>
+      <label class="twin-xs" for="explode">Vista explosionada
+        <input id="explode" type="range" min="0" max="100" step="1" value="0">
+        <output id="explodeOut" for="explode">0%</output>
+      </label>
+      <dl class="twin-tele" id="twinTele">
+        <div><dt>Temp. actual</dt><dd id="ftT">--.- °C</dd></div>
+        <div><dt>Set point</dt><dd id="ftSp">--.- °C</dd></div>
+        <div><dt>Foco</dt><dd id="ftLamp" data-on="false">OFF</dd></div>
+        <div><dt>Ventilador</dt><dd id="ftFan" data-on="false">OFF</dd></div>
+        <div><dt>Potencia</dt><dd id="ftPct">0 %</dd></div>
+      </dl>
+      <p class="twin-legend">Arrastra para girar · rueda/pellizco para zoom · clic en un componente</p>
+      <svg class="twin-lead" id="twinLead" aria-hidden="true"></svg>
+      <div class="twin-card" id="twinCard" role="dialog" aria-labelledby="tcName" hidden>
+        <button type="button" class="twin-card-x" id="tcClose" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h3><span id="tcName"></span><small id="tcRef"></small></h3>
+        <p id="tcDesc"></p>
+        <p class="twin-card-live" id="tcLive" hidden></p>
+      </div>
+      <button type="button" class="twin-fab" id="twinMin" aria-label="Minimizar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Minimizar</span>
+      </button>
+    </div>
+  </section>
+
+  <main class="grid">
+    <article class="card power-card" data-live="true">
+      <h2 class="card-title">Power</h2>
+      <div class="power-row">
+        <div class="pill-switch" role="switch" aria-checked="true" aria-disabled="true" aria-label="Energía encendida">
+          <span class="pill-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v7.5"/><path d="M6.6 7.2a7.6 7.6 0 1 0 10.8 0"/></svg></span>
+        </div>
+        <b class="power-on">ON</b>
+      </div>
+    </article>
+
+    <article class="card sp-card">
+      <h2 class="card-title"><label for="spInput">Set point</label></h2>
+      <div class="sp-row">
+        <button type="button" class="step-btn" id="spMinus" aria-label="Bajar 0.1 °C">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <div class="sp-value">
+          <input id="spInput" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" value="37.5">
+          <span class="unit">°C</span>
+        </div>
+        <button type="button" class="step-btn" id="spPlus" aria-label="Subir 0.1 °C">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </button>
+      </div>
+      <p class="sp-status" id="spStatus" data-state="idle" role="status" hidden><span id="spStatusText"></span></p>
+    </article>
+
+    <article class="card temp-card" id="tempCard" data-live="true" data-state="idle">
+      <h2 class="card-title">Temperatura actual</h2>
+      <p class="reading"><span id="tVal">--.-</span><span class="unit">°C</span></p>
+      <div class="scale" aria-hidden="true">
+        <div class="scale-track">
+          <div class="scale-band" id="scBand"></div>
+          <div class="scale-sp" id="scSp"></div>
+          <div class="scale-t" id="scT"></div>
+        </div>
+        <div class="scale-ticks"><span>30</span><span>32</span><span>34</span><span>36</span><span>38</span><span>40</span></div>
+      </div>
+      <button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="morePanel">
+        <span id="moreText">Ver más</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+      </button>
+      <div class="more" id="morePanel">
+        <div>
+          <dl class="more-list">
+            <div><dt>Conexión</dt><dd id="linkChip" data-state="sim"><i></i><span id="linkText">Modo simulación</span></dd></div>
+            <div><dt>Estado</dt><dd id="tState" data-state="idle"><i></i><span id="tStateText">Sin datos</span></dd></div>
+            <div><dt>Δ Set point</dt><dd id="tDelta">—</dd></div>
+            <div><dt>Ventilador</dt><dd id="fanPill" data-state="idle"><i></i><span id="fanVal">—</span></dd></div>
+            <div><dt>Sensor de puerta</dt><dd id="doorPill" data-state="idle"><i></i><span id="doorVal">—</span></dd></div>
+            <div class="wide"><dt>Última trama</dt><dd><code id="rawFrame">T=--.-;SP=--.-;F=0;V=0;A=0</code></dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <article class="card pot-card" data-live="true">
+      <h2 class="card-title">Potencia del foco</h2>
+      <div class="gauge" id="pMeter" role="meter" aria-label="Potencia del foco" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <path class="gauge-track" d="M36.16 123.84 A62 62 0 1 1 123.84 123.84" pathLength="100"/>
+          <path class="gauge-fill" id="pArc" d="M36.16 123.84 A62 62 0 1 1 123.84 123.84" pathLength="100" stroke-dasharray="0 100"/>
+          <path class="gauge-ticks" d="M36.16 123.84 A62 62 0 1 1 123.84 123.84" pathLength="100"/>
+          <text x="30" y="146">0</text><text x="130" y="146">100</text>
+        </svg>
+        <div class="gauge-center">
+          <p class="reading"><span id="pPct">0</span><span class="unit">%</span></p>
+          <p class="watts"><span id="pW">0</span> W <span class="of">/ 250 W</span></p>
+        </div>
+      </div>
+      <dl class="tech">
+        <div><dt>Retardo de disparo</dt><dd><span id="pDelay">—</span> <small>/ 8.33 ms</small></dd></div>
+        <div><dt>Ángulo <span class="nocase">α</span></dt><dd id="pAlpha">—</dd></div>
+        <div><dt>V rms en el foco</dt><dd id="pVrms">0 V</dd></div>
+        <div><dt>Términos PI</dt><dd id="pPI">—</dd></div>
+      </dl>
+    </article>
+
+    <article class="card wave-card">
+      <h2 class="card-title">Disparo del TRIAC</h2>
+      <button type="button" class="info-btn" id="waveInfoBtn" aria-haspopup="dialog" aria-controls="waveInfo" aria-label="Qué muestra esta gráfica">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".4"/></svg>
+      </button>
+      <div class="chart-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" role="img" aria-label="Forma de onda de la tensión sobre el foco con el ángulo de disparo"></canvas>
+      </div>
+    </article>
+
+    <article class="card trend-card">
+      <h2 class="card-title">Respuesta del control</h2>
+      <div class="seg seg-sm" id="winSeg" role="radiogroup" aria-label="Ventana de tiempo">
+        <button type="button" role="radio" aria-checked="false" data-win="120">2 min</button>
+        <button type="button" role="radio" aria-checked="true" data-win="600">10 min</button>
+        <button type="button" role="radio" aria-checked="false" data-win="1800">30 min</button>
+      </div>
+      <ul class="legend">
+        <li><i class="sw sw-t"></i>Temperatura</li>
+        <li><i class="sw sw-sp"></i>Set point</li>
+        <li><i class="sw sw-p"></i>Potencia</li>
+        <li><i class="sw sw-fan"></i>Ventilador ON</li>
+        <li><i class="sw sw-alarm"></i>Alarma</li>
+      </ul>
+      <div class="chart-wrap">
+        <canvas id="trendCanvas" class="trend-canvas" role="img" aria-label="Gráfica de temperatura, set point y potencia en el tiempo"></canvas>
+        <div class="tooltip" id="trendTip" hidden></div>
+      </div>
+    </article>
+
+    <article class="card log-card">
+      <h2 class="card-title">Eventos</h2>
+      <ol class="log" id="log"></ol>
+    </article>
+  </main>
+</div>
+
+<dialog class="info-dialog" id="waveInfo" aria-labelledby="waveInfoTitle">
+  <h2 id="waveInfoTitle">Disparo del TRIAC</h2>
+  <p>La gráfica muestra un ciclo de la red de <b>120 V / 60 Hz</b>. La línea punteada es la tensión de la red (±170 V pico) y la curva dorada es la tensión que realmente llega al foco.</p>
+  <p>Cada semiciclo dura <b>8.33 ms</b>. El optoacoplador PC817 detecta el <b>cruce por cero</b> y el Arduino espera un retardo antes de disparar la compuerta del <b>TRIAC BTA16-600B</b> a través del MOC3021. Ese retardo es el <b>ángulo de disparo α</b> (0° a 180° por semiciclo).</p>
+  <p>Hasta el disparo el TRIAC no conduce y el foco no recibe tensión. Después conduce hasta el siguiente cruce por cero. Con un α mayor se recorta más la onda y baja la potencia RMS; con un α menor llega más energía al foco. La cota superior indica el retardo y el ángulo en vivo.</p>
+  <form method="dialog"><button type="submit" class="chip-btn">Cerrar</button></form>
+</dialog>
+
+<section class="osc" id="osc" aria-label="Osciloscopio" hidden>
+  <div class="osc-bar">
+    <button type="button" class="chip-btn osc-back" id="oscBack">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Volver
+    </button>
+    <span class="osc-mode" id="oscMode">SIM</span>
+    <button type="button" class="run-btn" id="oscRun" aria-pressed="false">RUN</button>
+  </div>
+  <div class="scope"><canvas id="oscCanvas" role="img" aria-label="Osciloscopio: red AC, cruce por cero, pulso de compuerta y tensión en el foco"></canvas></div>
+  <div class="osc-ctl">
+    <div class="chs" role="group" aria-label="Canales">
+      <button type="button" class="ch" data-ch="1" aria-pressed="true"><b>CH1</b>Red 120 V</button>
+      <button type="button" class="ch" data-ch="2" aria-pressed="true"><b>CH2</b>Cruce por cero</button>
+      <button type="button" class="ch" data-ch="3" aria-pressed="true"><b>CH3</b>Gate TRIAC</button>
+      <button type="button" class="ch" data-ch="4" aria-pressed="true"><b>CH4</b>Voltaje foco</button>
+    </div>
+    <div class="seg seg-sm" id="tbSeg" role="radiogroup" aria-label="Base de tiempo">
+      <button type="button" role="radio" aria-checked="true" data-tb="2">2 ms/div</button>
+      <button type="button" role="radio" aria-checked="false" data-tb="5">5 ms/div</button>
+    </div>
+  </div>
+  <dl class="readout">
+    <div><dt>Vrms</dt><dd id="oVrms">0 V</dd></div>
+    <div><dt>Ángulo <span class="nocase">α</span></dt><dd id="oAlpha">—</dd></div>
+    <div><dt>Retardo</dt><dd id="oDelay">—</dd></div>
+    <div><dt>Potencia</dt><dd id="oPct">0 %</dd></div>
+    <div><dt>Frecuencia</dt><dd>60 Hz</dd></div>
+  </dl>
+</section>
+<div class="osc-trace" id="oscTrace" aria-hidden="true"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

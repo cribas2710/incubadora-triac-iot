@@ -1,0 +1,12 @@
+{
+  "name": "incubadora-triac-iot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sim": "node tools/serve.mjs",
+    "mock": "node tools/mock_s2.mjs",
+    "build:embebido": "node tools/build_embebido.mjs",
+    "build:littlefs": "node tools/build_data.mjs",
+    "test": "node tools/test_parts.mjs"
+  }
+}
